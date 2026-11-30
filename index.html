@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff2e5">
+  <meta name="description" content="Explore Strong Bailey’s illustrated witch hat cottage and find twelve hidden strawberries.">
+  <title>Strong Bailey’s Strawberry Witch House</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="brand">🍓 Strong Bailey’s Little World</p>
+      <h1>A Very Berry House</h1>
+      <p>Twelve berries are hiding in Bailey’s cottage. Walk up to a hiding spot and search it.</p>
+    </header>
+    <section class="game" aria-label="Strawberry hunt">
+      <div class="bar">
+        <span id="progress" aria-live="polite">🍓 0 / 12</span>
+        <span class="keys"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> Walk · <kbd>S</kbd> Search</span>
+        <button type="button" id="restart">Start over</button>
+      </div>
+      <div id="scene" class="scene" aria-label="Illustrated witch hat cottage">
+        <img class="room" src="art/cottage.webp" alt="A witch hat cottage with a mint fridge, gingham curtains, a pink bed, and a glowing fireplace." draggable="false">
+        <div id="approach" class="approach" hidden></div>
+        <svg id="bailey" class="bailey" viewBox="0 0 96 114" aria-label="Strong Bailey" role="img">
+          <ellipse cx="49" cy="106" rx="25" ry="5" fill="#52293d" opacity=".25"/>
+          <g stroke="#382b32" stroke-width="3.1" stroke-linejoin="round">
+            <path d="M26 34C23 9 55 5 67 18c9 9 8 23 15 36 12 22 0 33-20 32H29C9 86 6 72 16 55c6-10 8-15 10-21Z" fill="#c23952"/>
+            <path d="M37 86l3 19q6 3 9-2l2-16m7-1 1 17q3 5 10 1l-2-20" fill="#f4a5ad"/>
+            <path d="M37 61Q48 54 62 61l9 34q-24 7-42-2z" fill="#f29bae"/>
+            <path d="M34 63q-13 11-8 20m39-20q13 10 7 19" fill="none" stroke-linecap="round"/>
+            <path d="M33 27q17-9 33 0l2 18c0 15-10 22-21 21-11-1-19-8-19-19z" fill="#ffaeb5"/>
+            <path d="M29 30q16-9 39-1" fill="none" stroke="#f9bdc9" stroke-width="5"/>
+            <path d="M46 28c-8-2-13-13-8-13 4 0 5 3 7 5 1-7 6-11 8-4l1 5c7-6 10-1 5 4-4 5-8 6-13 3Z" fill="#f9a6b5"/>
+            <path d="M70 26q0-8 9-11 2 8-9 11Z" fill="#8ab461"/>
+            <ellipse cx="38" cy="43" rx="7.5" ry="11" fill="#fff6d0" stroke-width="1.6"/>
+            <ellipse cx="56" cy="43" rx="8" ry="11.3" fill="#fff6d0" stroke-width="1.6"/>
+            <ellipse cx="39.5" cy="43" rx="5.3" ry="8.5" fill="#244a40" stroke="none"/>
+            <ellipse cx="55.1" cy="43" rx="5.4" ry="8.6" fill="#244a40" stroke="none"/>
+            <path d="M42 56q6 5 13 0l-3 6-2-3-4 3z" fill="#fff6dc" stroke-width="1.3"/>
+            <path d="M36 65q10 7 25 0-1 9-8 7-5 6-9 0-6 1-8-7Z" fill="#c23952" stroke-width="2"/>
+          </g>
+          <ellipse cx="32" cy="54" rx="4" ry="2.2" fill="#e97f91"/>
+          <ellipse cx="62" cy="54" rx="4" ry="2.2" fill="#e97f91"/>
+        </svg>
+        <div id="prompt" class="prompt" hidden></div>
+        <div id="celebration" class="celebration" hidden>
+          <div><p aria-hidden="true">🍓 ✦ 🍓</p><h2>All twelve berries found!</h2><button type="button" id="again">Play again</button></div>
+        </div>
+      </div>
+      <div class="below">
+        <p role="status" id="message">Try the fridge. Bailey has a feeling about it.</p>
+        <div class="touch-controls" role="group" aria-label="Movement controls">
+          <button type="button" data-direction="ArrowUp" aria-label="Move up">↑</button>
+          <button type="button" data-direction="ArrowLeft" aria-label="Move left">←</button>
+          <button type="button" data-direction="ArrowDown" aria-label="Move down">↓</button>
+          <button type="button" data-direction="ArrowRight" aria-label="Move right">→</button>
+        </div>
+        <button type="button" id="search" aria-keyshortcuts="S">Search <kbd aria-hidden="true">S</kbd></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

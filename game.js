@@ -11,6 +11,8 @@ const message = document.querySelector("#message");
 const celebration = document.querySelector("#celebration");
 const search = document.querySelector("#search");
 const again = document.querySelector("#again");
+const huntControls = document.querySelector("#hunt-controls");
+const picnicFooter = document.querySelector("#picnic-footer");
 
 const spots = [
   { name: "Fridge", clue: "in the fridge", x: 438, y: 465 },
@@ -103,7 +105,7 @@ function paint(walking = false) {
   prompt.hidden = !visible;
   approach.hidden = !visible;
   if (visible) {
-    prompt.textContent = found.has(spot) ? spot.name + " · checked" : "Search · " + spot.name;
+    prompt.textContent = found.has(spot) ? spot.name + " · checked" : "S · " + spot.name;
     place(prompt, player.x, player.y - 138);
     place(approach, spot.x, spot.y);
   }
@@ -160,7 +162,9 @@ function look() {
   if (found.size === spots.length) {
     held.clear();
     celebration.hidden = false;
-    again.focus();
+    huntControls.hidden = true;
+    picnicFooter.hidden = false;
+    again.focus({ preventScroll: true });
   }
   paint();
 }
@@ -174,6 +178,8 @@ function reset() {
   progress.textContent = "🍓 0 / " + spots.length;
   message.textContent = "Try the fridge. Bailey has a feeling about it.";
   celebration.hidden = true;
+  huntControls.hidden = false;
+  picnicFooter.hidden = true;
   paint();
 }
 
